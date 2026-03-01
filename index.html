@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <title>Iloilo Travel Route</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f0f8ff;
+  font-family: Arial, sans-serif;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  background-color: #e6f7ff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #2c3e50;
+  font-size: 22px;
+}
+
+.route-select-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#save-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+#show-btn {
+  background-color: #ff9800;
+  color: white;
+}
+
+#saved-routes {
+  margin-top: 20px;
+}
+
+.saved-route {
+  background-color: #2196f3;
+  color: white;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.saved-route:hover {
+  background-color: #1976d2;
+}
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1>Iloilo Travel Route</h1>
+    </div>
+    <div class="content">
+      <!-- Dropdown and Buttons -->
+      <div class="route-select-section">
+        <select id="route-select">
+          <option value="Iloilo City - Oton">Iloilo City - Oton</option>
+          <option value="Iloilo City - Pavia">Iloilo City - Pavia</option>
+        </select>
+        <button id="save-btn" onclick="saveRoute()">Save Route</button>
+        <button id="show-btn" onclick="showRoutes()">Show Routes</button>
+      </div>
+
+      <!-- Saved Routes Section -->
+      <div id="saved-routes">
+        <!-- Saved routes will be displayed here -->
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    if('serviceNavigator' in navigator){
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    let savedRoutes = [];
+
+function saveRoute() {
+  const routeSelect = document.getElementById("route-select");
+  const route = routeSelect.value;
+
+  if (!savedRoutes.includes(route)) {
+    savedRoutes.push(route);
+    alert("Route Saved: " + route);
+  } else {
+    alert("This route is already saved!");
+  }
+
+  displaySavedRoutes();
+}
+
+function showRoutes() {
+  alert("Showing all saved routes");
+}
+
+function displaySavedRoutes() {
+  const savedRoutesContainer = document.getElementById("saved-routes");
+  savedRoutesContainer.innerHTML = ''; // Clear the previous list
+
+  savedRoutes.forEach(route => {
+    const routeElement = document.createElement("div");
+    routeElement.classList.add("saved-route");
+    routeElement.textContent = "Saved Route: " + route;
+    savedRoutesContainer.appendChild(routeElement);
+  });
+}
+  </script>
+</body>
+<script src="service-worker.js"></script>
+</html>
